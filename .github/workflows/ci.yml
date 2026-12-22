@@ -7,12 +7,22 @@ on:
 
 jobs:
   test:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: brew install pcre pandoc bash
+      - name: Install pandoc
+        run: |
+          # Pin pandoc to the version the approval snapshots were generated with
+          # (Ubuntu's apt pandoc is older and renders nested lists differently).
+          curl -fsSL -o /tmp/pandoc.tar.gz https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-linux-amd64.tar.gz
+          sudo tar -xzf /tmp/pandoc.tar.gz -C /usr/local --strip-components=1
+          pandoc --version | head -n 1
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
 
       - name: Install bashly
         run: gem install bashly -v 1.3.8
@@ -23,6 +33,4 @@ jobs:
           bashly generate
 
       - name: Run unit tests
-        run: |
-          export PATH="/usr/local/bin:$PATH"
-          SKIP_INTEGRATION=1 bash test/approve
+        run: SKIP_INTEGRATION=1 bash test/approve

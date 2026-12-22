@@ -95,7 +95,6 @@ Don't fret. Simply:
 
 - **macOS** with Apple Notes
 - **[Pandoc](https://pandoc.org/installing.html)** for Markdown ↔ HTML conversion
-- **pcregrep** for frontmatter parsing (usually pre-installed on macOS, or install via `brew install pcre`)
 
 ## Design
 

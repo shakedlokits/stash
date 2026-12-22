@@ -9,8 +9,8 @@ SRC_PATH="$PWD/../src"
 
 describe "diff_command"
 
-  # Regex to normalize temp file paths in output
-  TEMP_FILE_REGEX="\/var\/folders\/[^[:space:]]+"
+  # Regex to normalize temp file paths in output (macOS and Linux runners)
+  TEMP_FILE_REGEX="(\/var\/folders\/|\/tmp\/|\/home\/runner\/work\/_temp\/)[^[:space:]]+"
 
   # Test 1: Files with differences -> shows unified diff
   context "with changes"

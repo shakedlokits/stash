@@ -15,7 +15,7 @@ jobs:
       - name: Build CLI with bashly
         run: |
           mkdir -p dist
-          docker run --rm -v "$PWD:/app" dannyben/bashly generate
+          docker run --rm -v "$PWD:/app" dannyben/bashly:1.3.8 generate
 
       - name: Create Release
         uses: softprops/action-gh-release@v2

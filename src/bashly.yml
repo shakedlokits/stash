@@ -1,6 +1,6 @@
 name: stash
 help: Bidirectionally sync Markdown files with Apple Notes
-version: 0.2.0
+version: 0.2.1
 
 dependencies:
   pandoc:

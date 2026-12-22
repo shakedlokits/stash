@@ -1,8 +1,8 @@
 class Stash < Formula
   desc "Bidirectionally sync Markdown files with Apple Notes"
   homepage "https://github.com/shakedlokits/stash"
-  url "https://github.com/shakedlokits/stash/releases/download/v0.2.0/stash"
-  sha256 "b27ec3eaf9428a363673f1f57c3ee2aa4b83e72b396622a5452fd750699b245f"
+  url "https://github.com/shakedlokits/stash/releases/download/v0.2.1/stash"
+  sha256 "6fbc72acde477763892bea722b645095367ef99aea9717217ec96119c5e544d7"
   license "GPL-3.0-or-later"
 
   depends_on "pandoc"

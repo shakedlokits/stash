@@ -1,7 +1,7 @@
 extract_frontmatter() {
 	# Print the YAML frontmatter block (with its --- delimiters) only when the
 	# file starts with a "---" line and has a closing "---" line. A file with
-	# no frontmatter, or an unclosed "---" at the top, yields nothing — a
+	# no frontmatter, or an unclosed "---" at the top, yields nothing - a
 	# horizontal rule later in the body is never mistaken for frontmatter.
 	awk '
 		{ lines[NR] = $0 }

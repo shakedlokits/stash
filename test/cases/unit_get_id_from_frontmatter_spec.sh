@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
 source "$APPROVALS_BASH"
+source "$LIB_PATH/extract_frontmatter.sh"
 source "$LIB_PATH/get_id_from_frontmatter.sh"
 
 describe "get_id_from_frontmatter"

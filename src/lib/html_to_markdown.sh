@@ -9,13 +9,20 @@ _remove_nbsp() {
 	sed 's/^&nbsp;$//'
 }
 
+# Helper: Remove lone backslash lines
+# Pandoc 3.14 renders <div><br></div> as a GFM hard line break, leaving a
+# standalone "\" line between blocks where older versions emitted nothing.
+_remove_lone_backslashes() {
+	sed '/^\\$/d'
+}
+
 # Helper: Trim trailing whitespace
 _trim_trailing_whitespace() {
 	sed 's/[[:space:]]*$//'
 }
 
 html_to_markdown() {
-	cat | _convert_apple_title_to_h1 | pandoc -f html -t gfm-raw_html --wrap=none | _remove_nbsp | _trim_trailing_whitespace | cat -s || {
+	cat | _convert_apple_title_to_h1 | pandoc -f html -t gfm-raw_html --wrap=none | _remove_nbsp | _remove_lone_backslashes | _trim_trailing_whitespace | cat -s || {
 		echo "Error: Failed to convert HTML to markdown" >&2
 		return 1
 	}
